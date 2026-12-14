@@ -1,0 +1,99 @@
+:root {
+  /* Paleta Minimalista Turquesa, Aqua & Branco (Inspirada na Referência Light Version) */
+  --bg-app: #F6F8F8;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #F9FBFB;
+  --bg-surface-hover: #F0F6F6;
+  --bg-sidebar: #FFFFFF;
+  --bg-sidebar-hover: #F2F9F9;
+  --bg-sidebar-active: #E8F9F8;
+
+  /* Cores Principais (Turquesa, Ciano e Verde-Petróleo com contraste WCAG 2.2) */
+  --primary: #0F8B8D;
+  --primary-bright: #20C7BC;
+  --primary-hover: #0D7577;
+  --primary-light: #D5F6F4;
+  --primary-subtle: #EDFBF9;
+  --secondary: #146E70;
+  --secondary-hover: #0E5456;
+  --secondary-light: #DDF2F3;
+  --secondary-subtle: #F1F8F8;
+  --accent-cyan: #23CDE2;
+  --gradient-hero: linear-gradient(135deg, #0D827E 0%, #0E6F88 100%);
+  --gradient-soft: linear-gradient(135deg, rgba(32, 199, 188, 0.14) 0%, rgba(35, 205, 226, 0.14) 100%);
+
+  /* Tipografia e Texto (Contraste >= 4.5:1 sobre branco e #F6F8F8) */
+  --text-main: #1E292E;
+  --text-secondary: #37474F;
+  --text-muted: #546E7A;
+  --text-light: #607D8B;
+  --text-on-accent: #FFFFFF;
+
+  /* Bordas e Divisores */
+  --border-color: #DCE5E6;
+  --border-strong: #B0BEC5;
+  --border-focus: #0F8B8D;
+
+  /* Classificação de Risco Hospitalar (Contraste e Legibilidade) */
+  --risk-vermelho: #E53935;
+  --risk-vermelho-bg: #FEF2F2;
+  --risk-vermelho-border: #FECACA;
+  --risk-vermelho-text: #B71C1C;
+
+  --risk-laranja: #FB8C00;
+  --risk-laranja-bg: #FFF7ED;
+  --risk-laranja-border: #FED7AA;
+  --risk-laranja-text: #9A3412;
+
+  --risk-amarelo: #D97706;
+  --risk-amarelo-bg: #FEFCE8;
+  --risk-amarelo-border: #FEF08A;
+  --risk-amarelo-text: #854D0E;
+
+  --risk-verde: #2E7D32;
+  --risk-verde-bg: #F0FDF4;
+  --risk-verde-border: #BBF7D0;
+  --risk-verde-text: #1B5E20;
+
+  --risk-azul: #1E88E5;
+  --risk-azul-bg: #EFF6FF;
+  --risk-azul-border: #BFDBFE;
+  --risk-azul-text: #1565C0;
+
+  /* Status Operacionais */
+  --status-success: #1B7A58;
+  --status-success-bg: #E6F7F1;
+  --status-warning: #B45309;
+  --status-warning-bg: #FEF3C7;
+  --status-danger: #C62828;
+  --status-danger-bg: #FEE2E2;
+  --status-info: #146E70;
+  --status-info-bg: #E6F6F6;
+  --status-neutral: #546E7A;
+  --status-neutral-bg: #ECEFF1;
+
+  /* Sombras Suaves e Naturais */
+  --shadow-xs: 0 2px 6px rgba(38, 50, 56, 0.03);
+  --shadow-sm: 0 4px 14px rgba(38, 50, 56, 0.04);
+  --shadow-md: 0 10px 26px rgba(38, 50, 56, 0.06);
+  --shadow-lg: 0 18px 38px rgba(38, 50, 56, 0.09);
+  --shadow-accent: 0 8px 20px rgba(32, 199, 188, 0.26);
+
+  /* Espaçamento e Dimensões */
+  --sidebar-width: 248px;
+  --header-height: 68px;
+  --bottom-nav-height: 64px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-full: 9999px;
+
+  /* Fontes */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
+
+  /* Transições */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
