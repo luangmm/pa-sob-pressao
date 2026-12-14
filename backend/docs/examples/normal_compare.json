@@ -1,0 +1,1010 @@
+{
+  "results": {
+    "FIFO": {
+      "strategy": "FIFO",
+      "config": {
+        "number_of_doctors": 2,
+        "alpha": 1.0,
+        "base_priorities": {
+          "VERMELHO": 100.0,
+          "LARANJA": 80.0,
+          "AMARELO": 60.0,
+          "VERDE": 40.0,
+          "AZUL": 20.0
+        },
+        "wait_limits": {
+          "VERMELHO": 0.0,
+          "LARANJA": 10.0,
+          "AMARELO": 60.0,
+          "VERDE": 120.0,
+          "AZUL": 240.0
+        }
+      },
+      "final_timestamp": "08:54",
+      "final_minute": 534,
+      "completed": true,
+      "patients": [
+        {
+          "id": "N001",
+          "arrival_timestamp": "08:00",
+          "arrival_minute": 480,
+          "risk": "VERDE",
+          "status": "ATENDIDO",
+          "wait_minutes": 0,
+          "duration_minutes": 10,
+          "start_timestamp": "08:00",
+          "start_minute": 480,
+          "end_timestamp": "08:10",
+          "end_minute": 490,
+          "resource_id": "MEDICO_01"
+        },
+        {
+          "id": "N002",
+          "arrival_timestamp": "08:06",
+          "arrival_minute": 486,
+          "risk": "AMARELO",
+          "status": "ATENDIDO",
+          "wait_minutes": 0,
+          "duration_minutes": 12,
+          "start_timestamp": "08:06",
+          "start_minute": 486,
+          "end_timestamp": "08:18",
+          "end_minute": 498,
+          "resource_id": "MEDICO_02"
+        },
+        {
+          "id": "N003",
+          "arrival_timestamp": "08:14",
+          "arrival_minute": 494,
+          "risk": "AZUL",
+          "status": "ATENDIDO",
+          "wait_minutes": 0,
+          "duration_minutes": 8,
+          "start_timestamp": "08:14",
+          "start_minute": 494,
+          "end_timestamp": "08:22",
+          "end_minute": 502,
+          "resource_id": "MEDICO_01"
+        },
+        {
+          "id": "N004",
+          "arrival_timestamp": "08:20",
+          "arrival_minute": 500,
+          "risk": "VERMELHO",
+          "status": "ATENDIDO",
+          "wait_minutes": 0,
+          "duration_minutes": 15,
+          "start_timestamp": "08:20",
+          "start_minute": 500,
+          "end_timestamp": "08:35",
+          "end_minute": 515,
+          "resource_id": "MEDICO_02"
+        },
+        {
+          "id": "N005",
+          "arrival_timestamp": "08:30",
+          "arrival_minute": 510,
+          "risk": "LARANJA",
+          "status": "ATENDIDO",
+          "wait_minutes": 0,
+          "duration_minutes": 10,
+          "start_timestamp": "08:30",
+          "start_minute": 510,
+          "end_timestamp": "08:40",
+          "end_minute": 520,
+          "resource_id": "MEDICO_01"
+        },
+        {
+          "id": "N006",
+          "arrival_timestamp": "08:42",
+          "arrival_minute": 522,
+          "risk": "VERDE",
+          "status": "ATENDIDO",
+          "wait_minutes": 0,
+          "duration_minutes": 12,
+          "start_timestamp": "08:42",
+          "start_minute": 522,
+          "end_timestamp": "08:54",
+          "end_minute": 534,
+          "resource_id": "MEDICO_01"
+        }
+      ],
+      "resources": [
+        {
+          "id": "MEDICO_01",
+          "status": "DISPONÍVEL",
+          "accepts_patients": true,
+          "patient_id": null
+        },
+        {
+          "id": "MEDICO_02",
+          "status": "DISPONÍVEL",
+          "accepts_patients": true,
+          "patient_id": null
+        }
+      ],
+      "waiting_queue": [],
+      "event_history": [
+        {
+          "sequence": 1,
+          "timestamp": "08:00",
+          "minute": 480,
+          "type": "CHEGADA_PACIENTE",
+          "patient_id": "N001",
+          "resource_id": null,
+          "queue_size": 1
+        },
+        {
+          "sequence": 2,
+          "timestamp": "08:00",
+          "minute": 480,
+          "type": "INICIO_ATENDIMENTO",
+          "patient_id": "N001",
+          "resource_id": "MEDICO_01",
+          "queue_size": 0
+        },
+        {
+          "sequence": 3,
+          "timestamp": "08:06",
+          "minute": 486,
+          "type": "CHEGADA_PACIENTE",
+          "patient_id": "N002",
+          "resource_id": null,
+          "queue_size": 1
+        },
+        {
+          "sequence": 4,
+          "timestamp": "08:06",
+          "minute": 486,
+          "type": "INICIO_ATENDIMENTO",
+          "patient_id": "N002",
+          "resource_id": "MEDICO_02",
+          "queue_size": 0
+        },
+        {
+          "sequence": 5,
+          "timestamp": "08:10",
+          "minute": 490,
+          "type": "FIM_ATENDIMENTO",
+          "patient_id": "N001",
+          "resource_id": "MEDICO_01",
+          "queue_size": 0
+        },
+        {
+          "sequence": 6,
+          "timestamp": "08:14",
+          "minute": 494,
+          "type": "CHEGADA_PACIENTE",
+          "patient_id": "N003",
+          "resource_id": null,
+          "queue_size": 1
+        },
+        {
+          "sequence": 7,
+          "timestamp": "08:14",
+          "minute": 494,
+          "type": "INICIO_ATENDIMENTO",
+          "patient_id": "N003",
+          "resource_id": "MEDICO_01",
+          "queue_size": 0
+        },
+        {
+          "sequence": 8,
+          "timestamp": "08:18",
+          "minute": 498,
+          "type": "FIM_ATENDIMENTO",
+          "patient_id": "N002",
+          "resource_id": "MEDICO_02",
+          "queue_size": 0
+        },
+        {
+          "sequence": 9,
+          "timestamp": "08:20",
+          "minute": 500,
+          "type": "CHEGADA_PACIENTE",
+          "patient_id": "N004",
+          "resource_id": null,
+          "queue_size": 1
+        },
+        {
+          "sequence": 10,
+          "timestamp": "08:20",
+          "minute": 500,
+          "type": "INICIO_ATENDIMENTO",
+          "patient_id": "N004",
+          "resource_id": "MEDICO_02",
+          "queue_size": 0
+        },
+        {
+          "sequence": 11,
+          "timestamp": "08:22",
+          "minute": 502,
+          "type": "FIM_ATENDIMENTO",
+          "patient_id": "N003",
+          "resource_id": "MEDICO_01",
+          "queue_size": 0
+        },
+        {
+          "sequence": 12,
+          "timestamp": "08:30",
+          "minute": 510,
+          "type": "CHEGADA_PACIENTE",
+          "patient_id": "N005",
+          "resource_id": null,
+          "queue_size": 1
+        },
+        {
+          "sequence": 13,
+          "timestamp": "08:30",
+          "minute": 510,
+          "type": "INICIO_ATENDIMENTO",
+          "patient_id": "N005",
+          "resource_id": "MEDICO_01",
+          "queue_size": 0
+        },
+        {
+          "sequence": 14,
+          "timestamp": "08:35",
+          "minute": 515,
+          "type": "FIM_ATENDIMENTO",
+          "patient_id": "N004",
+          "resource_id": "MEDICO_02",
+          "queue_size": 0
+        },
+        {
+          "sequence": 15,
+          "timestamp": "08:40",
+          "minute": 520,
+          "type": "FIM_ATENDIMENTO",
+          "patient_id": "N005",
+          "resource_id": "MEDICO_01",
+          "queue_size": 0
+        },
+        {
+          "sequence": 16,
+          "timestamp": "08:42",
+          "minute": 522,
+          "type": "CHEGADA_PACIENTE",
+          "patient_id": "N006",
+          "resource_id": null,
+          "queue_size": 1
+        },
+        {
+          "sequence": 17,
+          "timestamp": "08:42",
+          "minute": 522,
+          "type": "INICIO_ATENDIMENTO",
+          "patient_id": "N006",
+          "resource_id": "MEDICO_01",
+          "queue_size": 0
+        },
+        {
+          "sequence": 18,
+          "timestamp": "08:54",
+          "minute": 534,
+          "type": "FIM_ATENDIMENTO",
+          "patient_id": "N006",
+          "resource_id": "MEDICO_01",
+          "queue_size": 0
+        }
+      ],
+      "metrics": {
+        "total_received": 6,
+        "total_treated": 6,
+        "total_waiting": 0,
+        "total_in_service": 0,
+        "average_wait_minutes": 0.0,
+        "max_wait_minutes": 0,
+        "exceeded_wait_count": 0,
+        "exceeded_wait_percentage": 0.0,
+        "by_risk": {
+          "VERMELHO": {
+            "received": 1,
+            "treated": 1,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 0.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          },
+          "LARANJA": {
+            "received": 1,
+            "treated": 1,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 10.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          },
+          "AMARELO": {
+            "received": 1,
+            "treated": 1,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 60.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          },
+          "VERDE": {
+            "received": 2,
+            "treated": 2,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 120.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          },
+          "AZUL": {
+            "received": 1,
+            "treated": 1,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 240.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          }
+        },
+        "wait_ranking": [
+          {
+            "patient_id": "N001",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "N002",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "N003",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "N004",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "N005",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "N006",
+            "wait_minutes": 0
+          }
+        ]
+      },
+      "timeline": [
+        {
+          "timestamp": "08:00",
+          "minute": 480,
+          "queue_size": 0,
+          "received": 1,
+          "treated": 0,
+          "busy_resources": 1,
+          "available_resources": 1,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:06",
+          "minute": 486,
+          "queue_size": 0,
+          "received": 2,
+          "treated": 0,
+          "busy_resources": 2,
+          "available_resources": 0,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:10",
+          "minute": 490,
+          "queue_size": 0,
+          "received": 2,
+          "treated": 1,
+          "busy_resources": 1,
+          "available_resources": 1,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:14",
+          "minute": 494,
+          "queue_size": 0,
+          "received": 3,
+          "treated": 1,
+          "busy_resources": 2,
+          "available_resources": 0,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:18",
+          "minute": 498,
+          "queue_size": 0,
+          "received": 3,
+          "treated": 2,
+          "busy_resources": 1,
+          "available_resources": 1,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:20",
+          "minute": 500,
+          "queue_size": 0,
+          "received": 4,
+          "treated": 2,
+          "busy_resources": 2,
+          "available_resources": 0,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:22",
+          "minute": 502,
+          "queue_size": 0,
+          "received": 4,
+          "treated": 3,
+          "busy_resources": 1,
+          "available_resources": 1,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:30",
+          "minute": 510,
+          "queue_size": 0,
+          "received": 5,
+          "treated": 3,
+          "busy_resources": 2,
+          "available_resources": 0,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:35",
+          "minute": 515,
+          "queue_size": 0,
+          "received": 5,
+          "treated": 4,
+          "busy_resources": 1,
+          "available_resources": 1,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:40",
+          "minute": 520,
+          "queue_size": 0,
+          "received": 5,
+          "treated": 5,
+          "busy_resources": 0,
+          "available_resources": 2,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:42",
+          "minute": 522,
+          "queue_size": 0,
+          "received": 6,
+          "treated": 5,
+          "busy_resources": 1,
+          "available_resources": 1,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:54",
+          "minute": 534,
+          "queue_size": 0,
+          "received": 6,
+          "treated": 6,
+          "busy_resources": 0,
+          "available_resources": 2,
+          "unavailable_resources": 0
+        }
+      ]
+    },
+    "PRIORIDADE": {
+      "strategy": "PRIORIDADE",
+      "config": {
+        "number_of_doctors": 2,
+        "alpha": 1.0,
+        "base_priorities": {
+          "VERMELHO": 100.0,
+          "LARANJA": 80.0,
+          "AMARELO": 60.0,
+          "VERDE": 40.0,
+          "AZUL": 20.0
+        },
+        "wait_limits": {
+          "VERMELHO": 0.0,
+          "LARANJA": 10.0,
+          "AMARELO": 60.0,
+          "VERDE": 120.0,
+          "AZUL": 240.0
+        }
+      },
+      "final_timestamp": "08:54",
+      "final_minute": 534,
+      "completed": true,
+      "patients": [
+        {
+          "id": "N001",
+          "arrival_timestamp": "08:00",
+          "arrival_minute": 480,
+          "risk": "VERDE",
+          "status": "ATENDIDO",
+          "wait_minutes": 0,
+          "duration_minutes": 10,
+          "start_timestamp": "08:00",
+          "start_minute": 480,
+          "end_timestamp": "08:10",
+          "end_minute": 490,
+          "resource_id": "MEDICO_01"
+        },
+        {
+          "id": "N002",
+          "arrival_timestamp": "08:06",
+          "arrival_minute": 486,
+          "risk": "AMARELO",
+          "status": "ATENDIDO",
+          "wait_minutes": 0,
+          "duration_minutes": 12,
+          "start_timestamp": "08:06",
+          "start_minute": 486,
+          "end_timestamp": "08:18",
+          "end_minute": 498,
+          "resource_id": "MEDICO_02"
+        },
+        {
+          "id": "N003",
+          "arrival_timestamp": "08:14",
+          "arrival_minute": 494,
+          "risk": "AZUL",
+          "status": "ATENDIDO",
+          "wait_minutes": 0,
+          "duration_minutes": 8,
+          "start_timestamp": "08:14",
+          "start_minute": 494,
+          "end_timestamp": "08:22",
+          "end_minute": 502,
+          "resource_id": "MEDICO_01"
+        },
+        {
+          "id": "N004",
+          "arrival_timestamp": "08:20",
+          "arrival_minute": 500,
+          "risk": "VERMELHO",
+          "status": "ATENDIDO",
+          "wait_minutes": 0,
+          "duration_minutes": 15,
+          "start_timestamp": "08:20",
+          "start_minute": 500,
+          "end_timestamp": "08:35",
+          "end_minute": 515,
+          "resource_id": "MEDICO_02"
+        },
+        {
+          "id": "N005",
+          "arrival_timestamp": "08:30",
+          "arrival_minute": 510,
+          "risk": "LARANJA",
+          "status": "ATENDIDO",
+          "wait_minutes": 0,
+          "duration_minutes": 10,
+          "start_timestamp": "08:30",
+          "start_minute": 510,
+          "end_timestamp": "08:40",
+          "end_minute": 520,
+          "resource_id": "MEDICO_01"
+        },
+        {
+          "id": "N006",
+          "arrival_timestamp": "08:42",
+          "arrival_minute": 522,
+          "risk": "VERDE",
+          "status": "ATENDIDO",
+          "wait_minutes": 0,
+          "duration_minutes": 12,
+          "start_timestamp": "08:42",
+          "start_minute": 522,
+          "end_timestamp": "08:54",
+          "end_minute": 534,
+          "resource_id": "MEDICO_01"
+        }
+      ],
+      "resources": [
+        {
+          "id": "MEDICO_01",
+          "status": "DISPONÍVEL",
+          "accepts_patients": true,
+          "patient_id": null
+        },
+        {
+          "id": "MEDICO_02",
+          "status": "DISPONÍVEL",
+          "accepts_patients": true,
+          "patient_id": null
+        }
+      ],
+      "waiting_queue": [],
+      "event_history": [
+        {
+          "sequence": 1,
+          "timestamp": "08:00",
+          "minute": 480,
+          "type": "CHEGADA_PACIENTE",
+          "patient_id": "N001",
+          "resource_id": null,
+          "queue_size": 1
+        },
+        {
+          "sequence": 2,
+          "timestamp": "08:00",
+          "minute": 480,
+          "type": "INICIO_ATENDIMENTO",
+          "patient_id": "N001",
+          "resource_id": "MEDICO_01",
+          "queue_size": 0
+        },
+        {
+          "sequence": 3,
+          "timestamp": "08:06",
+          "minute": 486,
+          "type": "CHEGADA_PACIENTE",
+          "patient_id": "N002",
+          "resource_id": null,
+          "queue_size": 1
+        },
+        {
+          "sequence": 4,
+          "timestamp": "08:06",
+          "minute": 486,
+          "type": "INICIO_ATENDIMENTO",
+          "patient_id": "N002",
+          "resource_id": "MEDICO_02",
+          "queue_size": 0
+        },
+        {
+          "sequence": 5,
+          "timestamp": "08:10",
+          "minute": 490,
+          "type": "FIM_ATENDIMENTO",
+          "patient_id": "N001",
+          "resource_id": "MEDICO_01",
+          "queue_size": 0
+        },
+        {
+          "sequence": 6,
+          "timestamp": "08:14",
+          "minute": 494,
+          "type": "CHEGADA_PACIENTE",
+          "patient_id": "N003",
+          "resource_id": null,
+          "queue_size": 1
+        },
+        {
+          "sequence": 7,
+          "timestamp": "08:14",
+          "minute": 494,
+          "type": "INICIO_ATENDIMENTO",
+          "patient_id": "N003",
+          "resource_id": "MEDICO_01",
+          "queue_size": 0
+        },
+        {
+          "sequence": 8,
+          "timestamp": "08:18",
+          "minute": 498,
+          "type": "FIM_ATENDIMENTO",
+          "patient_id": "N002",
+          "resource_id": "MEDICO_02",
+          "queue_size": 0
+        },
+        {
+          "sequence": 9,
+          "timestamp": "08:20",
+          "minute": 500,
+          "type": "CHEGADA_PACIENTE",
+          "patient_id": "N004",
+          "resource_id": null,
+          "queue_size": 1
+        },
+        {
+          "sequence": 10,
+          "timestamp": "08:20",
+          "minute": 500,
+          "type": "INICIO_ATENDIMENTO",
+          "patient_id": "N004",
+          "resource_id": "MEDICO_02",
+          "queue_size": 0
+        },
+        {
+          "sequence": 11,
+          "timestamp": "08:22",
+          "minute": 502,
+          "type": "FIM_ATENDIMENTO",
+          "patient_id": "N003",
+          "resource_id": "MEDICO_01",
+          "queue_size": 0
+        },
+        {
+          "sequence": 12,
+          "timestamp": "08:30",
+          "minute": 510,
+          "type": "CHEGADA_PACIENTE",
+          "patient_id": "N005",
+          "resource_id": null,
+          "queue_size": 1
+        },
+        {
+          "sequence": 13,
+          "timestamp": "08:30",
+          "minute": 510,
+          "type": "INICIO_ATENDIMENTO",
+          "patient_id": "N005",
+          "resource_id": "MEDICO_01",
+          "queue_size": 0
+        },
+        {
+          "sequence": 14,
+          "timestamp": "08:35",
+          "minute": 515,
+          "type": "FIM_ATENDIMENTO",
+          "patient_id": "N004",
+          "resource_id": "MEDICO_02",
+          "queue_size": 0
+        },
+        {
+          "sequence": 15,
+          "timestamp": "08:40",
+          "minute": 520,
+          "type": "FIM_ATENDIMENTO",
+          "patient_id": "N005",
+          "resource_id": "MEDICO_01",
+          "queue_size": 0
+        },
+        {
+          "sequence": 16,
+          "timestamp": "08:42",
+          "minute": 522,
+          "type": "CHEGADA_PACIENTE",
+          "patient_id": "N006",
+          "resource_id": null,
+          "queue_size": 1
+        },
+        {
+          "sequence": 17,
+          "timestamp": "08:42",
+          "minute": 522,
+          "type": "INICIO_ATENDIMENTO",
+          "patient_id": "N006",
+          "resource_id": "MEDICO_01",
+          "queue_size": 0
+        },
+        {
+          "sequence": 18,
+          "timestamp": "08:54",
+          "minute": 534,
+          "type": "FIM_ATENDIMENTO",
+          "patient_id": "N006",
+          "resource_id": "MEDICO_01",
+          "queue_size": 0
+        }
+      ],
+      "metrics": {
+        "total_received": 6,
+        "total_treated": 6,
+        "total_waiting": 0,
+        "total_in_service": 0,
+        "average_wait_minutes": 0.0,
+        "max_wait_minutes": 0,
+        "exceeded_wait_count": 0,
+        "exceeded_wait_percentage": 0.0,
+        "by_risk": {
+          "VERMELHO": {
+            "received": 1,
+            "treated": 1,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 0.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          },
+          "LARANJA": {
+            "received": 1,
+            "treated": 1,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 10.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          },
+          "AMARELO": {
+            "received": 1,
+            "treated": 1,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 60.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          },
+          "VERDE": {
+            "received": 2,
+            "treated": 2,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 120.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          },
+          "AZUL": {
+            "received": 1,
+            "treated": 1,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 240.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          }
+        },
+        "wait_ranking": [
+          {
+            "patient_id": "N001",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "N002",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "N003",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "N004",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "N005",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "N006",
+            "wait_minutes": 0
+          }
+        ]
+      },
+      "timeline": [
+        {
+          "timestamp": "08:00",
+          "minute": 480,
+          "queue_size": 0,
+          "received": 1,
+          "treated": 0,
+          "busy_resources": 1,
+          "available_resources": 1,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:06",
+          "minute": 486,
+          "queue_size": 0,
+          "received": 2,
+          "treated": 0,
+          "busy_resources": 2,
+          "available_resources": 0,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:10",
+          "minute": 490,
+          "queue_size": 0,
+          "received": 2,
+          "treated": 1,
+          "busy_resources": 1,
+          "available_resources": 1,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:14",
+          "minute": 494,
+          "queue_size": 0,
+          "received": 3,
+          "treated": 1,
+          "busy_resources": 2,
+          "available_resources": 0,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:18",
+          "minute": 498,
+          "queue_size": 0,
+          "received": 3,
+          "treated": 2,
+          "busy_resources": 1,
+          "available_resources": 1,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:20",
+          "minute": 500,
+          "queue_size": 0,
+          "received": 4,
+          "treated": 2,
+          "busy_resources": 2,
+          "available_resources": 0,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:22",
+          "minute": 502,
+          "queue_size": 0,
+          "received": 4,
+          "treated": 3,
+          "busy_resources": 1,
+          "available_resources": 1,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:30",
+          "minute": 510,
+          "queue_size": 0,
+          "received": 5,
+          "treated": 3,
+          "busy_resources": 2,
+          "available_resources": 0,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:35",
+          "minute": 515,
+          "queue_size": 0,
+          "received": 5,
+          "treated": 4,
+          "busy_resources": 1,
+          "available_resources": 1,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:40",
+          "minute": 520,
+          "queue_size": 0,
+          "received": 5,
+          "treated": 5,
+          "busy_resources": 0,
+          "available_resources": 2,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:42",
+          "minute": 522,
+          "queue_size": 0,
+          "received": 6,
+          "treated": 5,
+          "busy_resources": 1,
+          "available_resources": 1,
+          "unavailable_resources": 0
+        },
+        {
+          "timestamp": "08:54",
+          "minute": 534,
+          "queue_size": 0,
+          "received": 6,
+          "treated": 6,
+          "busy_resources": 0,
+          "available_resources": 2,
+          "unavailable_resources": 0
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "delta_definition": "PRIORIDADE - FIFO",
+    "metrics_delta": {
+      "average_wait_minutes": 0.0,
+      "max_wait_minutes": 0,
+      "exceeded_wait_count": 0,
+      "exceeded_wait_percentage": 0.0,
+      "total_treated": 0,
+      "total_waiting": 0
+    },
+    "average_wait_delta_by_risk": {
+      "VERMELHO": 0.0,
+      "LARANJA": 0.0,
+      "AMARELO": 0.0,
+      "VERDE": 0.0,
+      "AZUL": 0.0
+    }
+  }
+}

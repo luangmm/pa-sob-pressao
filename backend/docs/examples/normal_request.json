@@ -1,0 +1,57 @@
+{
+  "strategy": "PRIORIDADE",
+  "config": {
+    "number_of_doctors": 2,
+    "alpha": 1.0
+  },
+  "events": [
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "N001",
+      "risk": "VERDE",
+      "duration": 10,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:06",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "N002",
+      "risk": "AMARELO",
+      "duration": 12,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:14",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "N003",
+      "risk": "AZUL",
+      "duration": 8,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:20",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "N004",
+      "risk": "VERMELHO",
+      "duration": 15,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:30",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "N005",
+      "risk": "LARANJA",
+      "duration": 10,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:42",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "N006",
+      "risk": "VERDE",
+      "duration": 12,
+      "resource_id": null
+    }
+  ]
+}

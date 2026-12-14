@@ -1,0 +1,105 @@
+{
+  "strategy": "PRIORIDADE",
+  "config": {
+    "number_of_doctors": 2,
+    "alpha": 1.0
+  },
+  "events": [
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "S001",
+      "risk": "VERDE",
+      "duration": 25,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "S002",
+      "risk": "AZUL",
+      "duration": 30,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:01",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "S003",
+      "risk": "VERDE",
+      "duration": 25,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:02",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "S004",
+      "risk": "AZUL",
+      "duration": 20,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:03",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "S005",
+      "risk": "VERMELHO",
+      "duration": 30,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:04",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "S006",
+      "risk": "AMARELO",
+      "duration": 25,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:05",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "S007",
+      "risk": "VERDE",
+      "duration": 20,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:06",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "S008",
+      "risk": "LARANJA",
+      "duration": 20,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:07",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "S009",
+      "risk": "VERDE",
+      "duration": 15,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:08",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "S010",
+      "risk": "AMARELO",
+      "duration": 20,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:09",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "S011",
+      "risk": "AZUL",
+      "duration": 15,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:10",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "S012",
+      "risk": "VERMELHO",
+      "duration": 25,
+      "resource_id": null
+    }
+  ]
+}
