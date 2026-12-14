@@ -1,0 +1,104 @@
+﻿PA SOB PRESSÃO - GUIA RÁPIDO PARA EXECUÇÃO
+Projeto acadêmico de Estrutura de Dados - Engenharia da Computação
+
+1. ANTES DE COMEÇAR
+
+Tenha Python 3.11 ou superior instalado. No Windows, marque a opção
+"Add Python to PATH" na instalação. A primeira instalação das dependências
+precisa de internet. Não é necessário instalar Node.js ou Docker.
+
+2. EXTRAIR E ABRIR A PASTA CERTA
+
+Extraia TODO o ZIP antes de executar o projeto.
+No VS Code, use Arquivo > Abrir Pasta e selecione a pasta que contém:
+
+  backend
+  frontend
+  iniciar.py
+  README.md
+
+ATENÇÃO: dependendo de como o ZIP foi extraído, pode haver uma pasta externa
+com outra pasta "PA-Sob-Pressao" dentro. Entre na pasta interna.
+O terminal deve estar na mesma pasta de iniciar.py, backend e frontend.
+
+Abra Terminal > Novo Terminal. No Windows, use PowerShell.
+Não abra index.html diretamente por duplo clique.
+
+3. PRIMEIRA EXECUÇÃO NO WINDOWS (POWERSHELL)
+
+Execute uma linha por vez, aguardando cada comando terminar:
+
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r .\backend\requirements.txt
+.\.venv\Scripts\python.exe .\iniciar.py
+
+Se o comando "python" não for reconhecido, tente "py -m venv .venv"
+na primeira linha. Os outros dois comandos permanecem iguais.
+Não é necessário ativar o ambiente virtual nem alterar permissões do PowerShell.
+
+4. ABRIR E EXPERIMENTAR
+
+Aguarde a mensagem "PA Sob Pressão pronto!" no terminal.
+O navegador deve abrir automaticamente. Se não abrir, acesse:
+
+http://127.0.0.1:5173
+
+Mantenha o terminal aberto enquanto estiver usando o sistema.
+O inicializador executa o backend na porta 8000 e o frontend na porta 5173.
+
+Para uma demonstração rápida:
+  a) Abra Simulação e selecione o cenário Normal, Sobrecarga ou Crise.
+  b) Selecione FIFO ou PRIORIDADE e clique em Iniciar Simulação.
+  c) Use Comparar FIFO x PRIORIDADE para comparar as estratégias.
+  d) Consulte Dashboard, Fila & Reprodução, Relatórios e Fundamentos Técnicos.
+  e) Em Pacientes & Eventos, insira pacientes e eventos de disponibilidade
+     dos médicos; execute novamente para calcular os resultados alterados.
+
+O botão Carregar Exemplo Oficial apresenta dados estáticos identificados
+como exemplo. Para calcular uma nova simulação, use a API em execução.
+Este sistema é uma simulação acadêmica, não uma ferramenta clínica.
+
+5. NAS PRÓXIMAS EXECUÇÕES
+
+Na mesma pasta do projeto, basta executar:
+
+.\.venv\Scripts\python.exe .\iniciar.py
+
+Também é possível usar "python iniciar.py": o inicializador detecta a .venv
+criada dentro da pasta principal do projeto.
+Não é necessário reinstalar as dependências a cada execução.
+
+6. COMO ENCERRAR
+
+No terminal em que o projeto foi iniciado, pressione Ctrl+C.
+O inicializador encerra os dois servidores.
+
+7. SE APARECER UM ERRO
+
+- "Could not open requirements file" ou "iniciar.py não encontrado":
+  confira a pasta atual. Ela precisa conter backend, frontend e iniciar.py.
+  Se estiver na pasta externa, execute "cd .\PA-Sob-Pressao" e tente novamente.
+
+- Porta 8000 ou 5173 ocupada:
+  encerre outra execução do projeto com Ctrl+C ou o programa que usa a porta.
+
+- API offline na interface:
+  confira o terminal e aguarde a inicialização. Em URL da API, restaure o
+  padrão http://127.0.0.1:8000 e clique em Salvar e Testar.
+
+- Aviso de nova versão do pip:
+  é apenas um aviso; não é necessário atualizar o pip para executar o projeto.
+
+8. LINUX (ALTERNATIVA)
+
+Na pasta que contém iniciar.py, execute na primeira vez:
+
+python3 -m venv .venv
+./.venv/bin/python -m pip install -r backend/requirements.txt
+./.venv/bin/python iniciar.py
+
+Nas próximas vezes, use somente: ./.venv/bin/python iniciar.py
+Se faltar suporte a venv, instale o pacote correspondente da distribuição
+(normalmente python3-venv). Encerre com Ctrl+C.
+
+Para mais detalhes, execução manual e testes, consulte README.md.
