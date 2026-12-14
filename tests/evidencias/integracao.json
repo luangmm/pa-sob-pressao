@@ -1,0 +1,788 @@
+{
+  "checks": [
+    {
+      "name": "Arquivos HTML/JSON/imports/CSS balanceado e sintaxe JS quando Node disponível",
+      "passed": true
+    },
+    {
+      "name": "Inicializador sobe os dois servidores partindo de outro diretório",
+      "passed": true
+    },
+    {
+      "name": "Porta 8000 ocupada: falha clara sem encerrar o servidor existente",
+      "passed": true
+    },
+    {
+      "name": "Health, config, catálogo e cenário inexistente por HTTP real",
+      "passed": true
+    },
+    {
+      "name": "CORS: preflight da interface permitido e origem externa sem autorização",
+      "passed": true
+    },
+    {
+      "name": "Cenário normal / FIFO: simulação HTTP completa",
+      "passed": true
+    },
+    {
+      "name": "Cenário normal / PRIORIDADE: simulação HTTP completa",
+      "passed": true
+    },
+    {
+      "name": "Cenário normal: comparação consistente e resposta gzip",
+      "passed": true
+    },
+    {
+      "name": "Cenário sobrecarga / FIFO: simulação HTTP completa",
+      "passed": true
+    },
+    {
+      "name": "Cenário sobrecarga / PRIORIDADE: simulação HTTP completa",
+      "passed": true
+    },
+    {
+      "name": "Cenário sobrecarga: comparação consistente e resposta gzip",
+      "passed": true
+    },
+    {
+      "name": "Cenário crise / FIFO: simulação HTTP completa",
+      "passed": true
+    },
+    {
+      "name": "Cenário crise / PRIORIDADE: simulação HTTP completa",
+      "passed": true
+    },
+    {
+      "name": "Cenário crise: comparação consistente e resposta gzip",
+      "passed": true
+    },
+    {
+      "name": "HTTP rejeita médicos decimais, IDs vazios e pacientes duplicados",
+      "passed": true
+    },
+    {
+      "name": "Cenário personalizado: pacientes simultâneos, médicos, alpha e bloqueio/liberação",
+      "passed": true
+    },
+    {
+      "name": "Desempenho HTTP: 5.000 pacientes em FIFO",
+      "passed": true
+    },
+    {
+      "name": "Desempenho HTTP: 5.000 pacientes em PRIORIDADE",
+      "passed": true
+    },
+    {
+      "name": "Ctrl+C encerra ambos os servidores e libera as portas",
+      "passed": true
+    },
+    {
+      "name": "Porta 5173 ocupada: falha clara sem deixar backend iniciado",
+      "passed": true
+    }
+  ],
+  "scenario_results": [
+    {
+      "scenario": "normal",
+      "strategy": "FIFO",
+      "metrics": {
+        "total_received": 6,
+        "total_treated": 6,
+        "total_waiting": 0,
+        "total_in_service": 0,
+        "average_wait_minutes": 0.0,
+        "max_wait_minutes": 0,
+        "exceeded_wait_count": 0,
+        "exceeded_wait_percentage": 0.0,
+        "by_risk": {
+          "VERMELHO": {
+            "received": 1,
+            "treated": 1,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 0.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          },
+          "LARANJA": {
+            "received": 1,
+            "treated": 1,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 10.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          },
+          "AMARELO": {
+            "received": 1,
+            "treated": 1,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 60.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          },
+          "VERDE": {
+            "received": 2,
+            "treated": 2,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 120.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          },
+          "AZUL": {
+            "received": 1,
+            "treated": 1,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 240.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          }
+        },
+        "wait_ranking": [
+          {
+            "patient_id": "N001",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "N002",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "N003",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "N004",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "N005",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "N006",
+            "wait_minutes": 0
+          }
+        ]
+      },
+      "final_timestamp": "08:54"
+    },
+    {
+      "scenario": "normal",
+      "strategy": "PRIORIDADE",
+      "metrics": {
+        "total_received": 6,
+        "total_treated": 6,
+        "total_waiting": 0,
+        "total_in_service": 0,
+        "average_wait_minutes": 0.0,
+        "max_wait_minutes": 0,
+        "exceeded_wait_count": 0,
+        "exceeded_wait_percentage": 0.0,
+        "by_risk": {
+          "VERMELHO": {
+            "received": 1,
+            "treated": 1,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 0.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          },
+          "LARANJA": {
+            "received": 1,
+            "treated": 1,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 10.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          },
+          "AMARELO": {
+            "received": 1,
+            "treated": 1,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 60.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          },
+          "VERDE": {
+            "received": 2,
+            "treated": 2,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 120.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          },
+          "AZUL": {
+            "received": 1,
+            "treated": 1,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 240.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          }
+        },
+        "wait_ranking": [
+          {
+            "patient_id": "N001",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "N002",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "N003",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "N004",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "N005",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "N006",
+            "wait_minutes": 0
+          }
+        ]
+      },
+      "final_timestamp": "08:54"
+    },
+    {
+      "scenario": "sobrecarga",
+      "strategy": "FIFO",
+      "metrics": {
+        "total_received": 12,
+        "total_treated": 12,
+        "total_waiting": 0,
+        "total_in_service": 0,
+        "average_wait_minutes": 56.666666666666664,
+        "max_wait_minutes": 110,
+        "exceeded_wait_count": 4,
+        "exceeded_wait_percentage": 33.333333333333336,
+        "by_risk": {
+          "VERMELHO": {
+            "received": 2,
+            "treated": 2,
+            "average_wait_minutes": 78.5,
+            "max_wait_minutes": 110,
+            "wait_limit_minutes": 0.0,
+            "exceeded_wait_count": 2,
+            "exceeded_wait_percentage": 100.0
+          },
+          "LARANJA": {
+            "received": 1,
+            "treated": 1,
+            "average_wait_minutes": 74.0,
+            "max_wait_minutes": 74,
+            "wait_limit_minutes": 10.0,
+            "exceeded_wait_count": 1,
+            "exceeded_wait_percentage": 100.0
+          },
+          "AMARELO": {
+            "received": 2,
+            "treated": 2,
+            "average_wait_minutes": 69.0,
+            "max_wait_minutes": 92,
+            "wait_limit_minutes": 60.0,
+            "exceeded_wait_count": 1,
+            "exceeded_wait_percentage": 50.0
+          },
+          "VERDE": {
+            "received": 4,
+            "treated": 4,
+            "average_wait_minutes": 45.5,
+            "max_wait_minutes": 88,
+            "wait_limit_minutes": 120.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          },
+          "AZUL": {
+            "received": 3,
+            "treated": 3,
+            "average_wait_minutes": 43.0,
+            "max_wait_minutes": 101,
+            "wait_limit_minutes": 240.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          }
+        },
+        "wait_ranking": [
+          {
+            "patient_id": "S012",
+            "wait_minutes": 110
+          },
+          {
+            "patient_id": "S011",
+            "wait_minutes": 101
+          },
+          {
+            "patient_id": "S010",
+            "wait_minutes": 92
+          },
+          {
+            "patient_id": "S009",
+            "wait_minutes": 88
+          },
+          {
+            "patient_id": "S008",
+            "wait_minutes": 74
+          },
+          {
+            "patient_id": "S007",
+            "wait_minutes": 70
+          },
+          {
+            "patient_id": "S005",
+            "wait_minutes": 47
+          },
+          {
+            "patient_id": "S006",
+            "wait_minutes": 46
+          },
+          {
+            "patient_id": "S004",
+            "wait_minutes": 28
+          },
+          {
+            "patient_id": "S003",
+            "wait_minutes": 24
+          },
+          {
+            "patient_id": "S001",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "S002",
+            "wait_minutes": 0
+          }
+        ]
+      },
+      "final_timestamp": "10:25"
+    },
+    {
+      "scenario": "sobrecarga",
+      "strategy": "PRIORIDADE",
+      "metrics": {
+        "total_received": 12,
+        "total_treated": 12,
+        "total_waiting": 0,
+        "total_in_service": 0,
+        "average_wait_minutes": 58.333333333333336,
+        "max_wait_minutes": 113,
+        "exceeded_wait_count": 4,
+        "exceeded_wait_percentage": 33.333333333333336,
+        "by_risk": {
+          "VERMELHO": {
+            "received": 2,
+            "treated": 2,
+            "average_wait_minutes": 21.0,
+            "max_wait_minutes": 22,
+            "wait_limit_minutes": 0.0,
+            "exceeded_wait_count": 2,
+            "exceeded_wait_percentage": 100.0
+          },
+          "LARANJA": {
+            "received": 1,
+            "treated": 1,
+            "average_wait_minutes": 49.0,
+            "max_wait_minutes": 49,
+            "wait_limit_minutes": 10.0,
+            "exceeded_wait_count": 1,
+            "exceeded_wait_percentage": 100.0
+          },
+          "AMARELO": {
+            "received": 2,
+            "treated": 2,
+            "average_wait_minutes": 59.0,
+            "max_wait_minutes": 67,
+            "wait_limit_minutes": 60.0,
+            "exceeded_wait_count": 1,
+            "exceeded_wait_percentage": 50.0
+          },
+          "VERDE": {
+            "received": 4,
+            "treated": 4,
+            "average_wait_minutes": 66.75,
+            "max_wait_minutes": 98,
+            "wait_limit_minutes": 120.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          },
+          "AZUL": {
+            "received": 3,
+            "treated": 3,
+            "average_wait_minutes": 74.66666666666667,
+            "max_wait_minutes": 113,
+            "wait_limit_minutes": 240.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          }
+        },
+        "wait_ranking": [
+          {
+            "patient_id": "S004",
+            "wait_minutes": 113
+          },
+          {
+            "patient_id": "S011",
+            "wait_minutes": 111
+          },
+          {
+            "patient_id": "S009",
+            "wait_minutes": 98
+          },
+          {
+            "patient_id": "S007",
+            "wait_minutes": 90
+          },
+          {
+            "patient_id": "S003",
+            "wait_minutes": 79
+          },
+          {
+            "patient_id": "S010",
+            "wait_minutes": 67
+          },
+          {
+            "patient_id": "S006",
+            "wait_minutes": 51
+          },
+          {
+            "patient_id": "S008",
+            "wait_minutes": 49
+          },
+          {
+            "patient_id": "S005",
+            "wait_minutes": 22
+          },
+          {
+            "patient_id": "S012",
+            "wait_minutes": 20
+          },
+          {
+            "patient_id": "S001",
+            "wait_minutes": 0
+          },
+          {
+            "patient_id": "S002",
+            "wait_minutes": 0
+          }
+        ]
+      },
+      "final_timestamp": "10:15"
+    },
+    {
+      "scenario": "crise",
+      "strategy": "FIFO",
+      "metrics": {
+        "total_received": 20,
+        "total_treated": 20,
+        "total_waiting": 0,
+        "total_in_service": 0,
+        "average_wait_minutes": 89.25,
+        "max_wait_minutes": 175,
+        "exceeded_wait_count": 8,
+        "exceeded_wait_percentage": 40.0,
+        "by_risk": {
+          "VERMELHO": {
+            "received": 2,
+            "treated": 2,
+            "average_wait_minutes": 170.0,
+            "max_wait_minutes": 175,
+            "wait_limit_minutes": 0.0,
+            "exceeded_wait_count": 2,
+            "exceeded_wait_percentage": 100.0
+          },
+          "LARANJA": {
+            "received": 0,
+            "treated": 0,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 10.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          },
+          "AMARELO": {
+            "received": 6,
+            "treated": 6,
+            "average_wait_minutes": 130.0,
+            "max_wait_minutes": 155,
+            "wait_limit_minutes": 60.0,
+            "exceeded_wait_count": 6,
+            "exceeded_wait_percentage": 100.0
+          },
+          "VERDE": {
+            "received": 12,
+            "treated": 12,
+            "average_wait_minutes": 55.416666666666664,
+            "max_wait_minutes": 100,
+            "wait_limit_minutes": 120.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          },
+          "AZUL": {
+            "received": 0,
+            "treated": 0,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 240.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          }
+        },
+        "wait_ranking": [
+          {
+            "patient_id": "C020",
+            "wait_minutes": 175
+          },
+          {
+            "patient_id": "C019",
+            "wait_minutes": 165
+          },
+          {
+            "patient_id": "C018",
+            "wait_minutes": 155
+          },
+          {
+            "patient_id": "C017",
+            "wait_minutes": 145
+          },
+          {
+            "patient_id": "C016",
+            "wait_minutes": 135
+          },
+          {
+            "patient_id": "C015",
+            "wait_minutes": 125
+          },
+          {
+            "patient_id": "C014",
+            "wait_minutes": 115
+          },
+          {
+            "patient_id": "C013",
+            "wait_minutes": 105
+          },
+          {
+            "patient_id": "C012",
+            "wait_minutes": 100
+          },
+          {
+            "patient_id": "C011",
+            "wait_minutes": 90
+          },
+          {
+            "patient_id": "C010",
+            "wait_minutes": 85
+          },
+          {
+            "patient_id": "C009",
+            "wait_minutes": 75
+          },
+          {
+            "patient_id": "C008",
+            "wait_minutes": 70
+          },
+          {
+            "patient_id": "C007",
+            "wait_minutes": 60
+          },
+          {
+            "patient_id": "C006",
+            "wait_minutes": 55
+          },
+          {
+            "patient_id": "C005",
+            "wait_minutes": 45
+          },
+          {
+            "patient_id": "C004",
+            "wait_minutes": 40
+          },
+          {
+            "patient_id": "C003",
+            "wait_minutes": 30
+          },
+          {
+            "patient_id": "C002",
+            "wait_minutes": 15
+          },
+          {
+            "patient_id": "C001",
+            "wait_minutes": 0
+          }
+        ]
+      },
+      "final_timestamp": "11:25"
+    },
+    {
+      "scenario": "crise",
+      "strategy": "PRIORIDADE",
+      "metrics": {
+        "total_received": 20,
+        "total_treated": 20,
+        "total_waiting": 0,
+        "total_in_service": 0,
+        "average_wait_minutes": 110.75,
+        "max_wait_minutes": 190,
+        "exceeded_wait_count": 13,
+        "exceeded_wait_percentage": 65.0,
+        "by_risk": {
+          "VERMELHO": {
+            "received": 2,
+            "treated": 2,
+            "average_wait_minutes": 15.0,
+            "max_wait_minutes": 30,
+            "wait_limit_minutes": 0.0,
+            "exceeded_wait_count": 1,
+            "exceeded_wait_percentage": 50.0
+          },
+          "LARANJA": {
+            "received": 0,
+            "treated": 0,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 10.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          },
+          "AMARELO": {
+            "received": 6,
+            "treated": 6,
+            "average_wait_minutes": 70.0,
+            "max_wait_minutes": 100,
+            "wait_limit_minutes": 60.0,
+            "exceeded_wait_count": 3,
+            "exceeded_wait_percentage": 50.0
+          },
+          "VERDE": {
+            "received": 12,
+            "treated": 12,
+            "average_wait_minutes": 147.08333333333334,
+            "max_wait_minutes": 190,
+            "wait_limit_minutes": 120.0,
+            "exceeded_wait_count": 9,
+            "exceeded_wait_percentage": 75.0
+          },
+          "AZUL": {
+            "received": 0,
+            "treated": 0,
+            "average_wait_minutes": 0.0,
+            "max_wait_minutes": 0,
+            "wait_limit_minutes": 240.0,
+            "exceeded_wait_count": 0,
+            "exceeded_wait_percentage": 0.0
+          }
+        },
+        "wait_ranking": [
+          {
+            "patient_id": "C012",
+            "wait_minutes": 190
+          },
+          {
+            "patient_id": "C011",
+            "wait_minutes": 180
+          },
+          {
+            "patient_id": "C010",
+            "wait_minutes": 175
+          },
+          {
+            "patient_id": "C009",
+            "wait_minutes": 165
+          },
+          {
+            "patient_id": "C008",
+            "wait_minutes": 160
+          },
+          {
+            "patient_id": "C007",
+            "wait_minutes": 150
+          },
+          {
+            "patient_id": "C006",
+            "wait_minutes": 145
+          },
+          {
+            "patient_id": "C005",
+            "wait_minutes": 135
+          },
+          {
+            "patient_id": "C004",
+            "wait_minutes": 130
+          },
+          {
+            "patient_id": "C003",
+            "wait_minutes": 120
+          },
+          {
+            "patient_id": "C002",
+            "wait_minutes": 115
+          },
+          {
+            "patient_id": "C001",
+            "wait_minutes": 100
+          },
+          {
+            "patient_id": "C018",
+            "wait_minutes": 100
+          },
+          {
+            "patient_id": "C016",
+            "wait_minutes": 80
+          },
+          {
+            "patient_id": "C017",
+            "wait_minutes": 80
+          },
+          {
+            "patient_id": "C014",
+            "wait_minutes": 60
+          },
+          {
+            "patient_id": "C015",
+            "wait_minutes": 60
+          },
+          {
+            "patient_id": "C013",
+            "wait_minutes": 40
+          },
+          {
+            "patient_id": "C020",
+            "wait_minutes": 30
+          },
+          {
+            "patient_id": "C019",
+            "wait_minutes": 0
+          }
+        ]
+      },
+      "final_timestamp": "11:25"
+    }
+  ],
+  "performance": [
+    {
+      "strategy": "FIFO",
+      "patients": 5000,
+      "http_seconds": 0.23788
+    },
+    {
+      "strategy": "PRIORIDADE",
+      "patients": 5000,
+      "http_seconds": 0.298172
+    }
+  ],
+  "passed": 20,
+  "failed": 0
+}
