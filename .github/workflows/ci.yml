@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Baixar o repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements-dev.txt
+
+      - name: Configurar Node para regressoes opcionais do frontend
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Instalar dependencias de teste
+        run: python -m pip install --disable-pip-version-check -r backend/requirements-dev.txt
+
+      - name: Auditar vulnerabilidades conhecidas nas dependencias
+        run: python -m pip_audit -r backend/requirements.txt --strict
+
+      - name: Testar backend
+        working-directory: backend
+        run: python -m pytest -q
+
+      - name: Testar integracao e modulos do frontend
+        run: python tests/validar_integracao.py --frontend-modules
