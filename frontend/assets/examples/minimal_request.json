@@ -1,0 +1,16 @@
+{
+  "strategy": "PRIORIDADE",
+  "config": {
+    "number_of_doctors": 1,
+    "alpha": 1.0
+  },
+  "events": [
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "P001",
+      "risk": "VERDE",
+      "duration": 10
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "strategy": "PRIORIDADE",
+  "config": {
+    "number_of_doctors": 2,
+    "alpha": 1.0
+  },
+  "events": [
+    {
+      "timestamp": "08:00",
+      "type": "RECURSO_INDISPONIVEL",
+      "patient_id": null,
+      "risk": null,
+      "duration": null,
+      "resource_id": "MEDICO_02"
+    },
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "C001",
+      "risk": "VERDE",
+      "duration": 15,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "C002",
+      "risk": "VERDE",
+      "duration": 15,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "C003",
+      "risk": "VERDE",
+      "duration": 15,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "C004",
+      "risk": "VERDE",
+      "duration": 15,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "C005",
+      "risk": "VERDE",
+      "duration": 15,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "C006",
+      "risk": "VERDE",
+      "duration": 15,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "C007",
+      "risk": "VERDE",
+      "duration": 15,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "C008",
+      "risk": "VERDE",
+      "duration": 15,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "C009",
+      "risk": "VERDE",
+      "duration": 15,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "C010",
+      "risk": "VERDE",
+      "duration": 15,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "C011",
+      "risk": "VERDE",
+      "duration": 15,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "C012",
+      "risk": "VERDE",
+      "duration": 15,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "C013",
+      "risk": "AMARELO",
+      "duration": 20,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "C014",
+      "risk": "AMARELO",
+      "duration": 20,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "C015",
+      "risk": "AMARELO",
+      "duration": 20,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "C016",
+      "risk": "AMARELO",
+      "duration": 20,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "C017",
+      "risk": "AMARELO",
+      "duration": 20,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "C018",
+      "risk": "AMARELO",
+      "duration": 20,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "C019",
+      "risk": "VERMELHO",
+      "duration": 30,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:00",
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "C020",
+      "risk": "VERMELHO",
+      "duration": 30,
+      "resource_id": null
+    },
+    {
+      "timestamp": "08:40",
+      "type": "RECURSO_DISPONIVEL",
+      "patient_id": null,
+      "risk": null,
+      "duration": null,
+      "resource_id": "MEDICO_02"
+    }
+  ]
+}

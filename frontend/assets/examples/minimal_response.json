@@ -1,0 +1,163 @@
+{
+  "strategy": "PRIORIDADE",
+  "config": {
+    "number_of_doctors": 1,
+    "alpha": 1.0,
+    "base_priorities": {
+      "VERMELHO": 100.0,
+      "LARANJA": 80.0,
+      "AMARELO": 60.0,
+      "VERDE": 40.0,
+      "AZUL": 20.0
+    },
+    "wait_limits": {
+      "VERMELHO": 0.0,
+      "LARANJA": 10.0,
+      "AMARELO": 60.0,
+      "VERDE": 120.0,
+      "AZUL": 240.0
+    }
+  },
+  "final_timestamp": "08:10",
+  "final_minute": 490,
+  "completed": true,
+  "patients": [
+    {
+      "id": "P001",
+      "arrival_timestamp": "08:00",
+      "arrival_minute": 480,
+      "risk": "VERDE",
+      "status": "ATENDIDO",
+      "wait_minutes": 0,
+      "duration_minutes": 10,
+      "start_timestamp": "08:00",
+      "start_minute": 480,
+      "end_timestamp": "08:10",
+      "end_minute": 490,
+      "resource_id": "MEDICO_01"
+    }
+  ],
+  "resources": [
+    {
+      "id": "MEDICO_01",
+      "status": "DISPONÍVEL",
+      "accepts_patients": true,
+      "patient_id": null
+    }
+  ],
+  "waiting_queue": [],
+  "event_history": [
+    {
+      "sequence": 1,
+      "timestamp": "08:00",
+      "minute": 480,
+      "type": "CHEGADA_PACIENTE",
+      "patient_id": "P001",
+      "resource_id": null,
+      "queue_size": 1
+    },
+    {
+      "sequence": 2,
+      "timestamp": "08:00",
+      "minute": 480,
+      "type": "INICIO_ATENDIMENTO",
+      "patient_id": "P001",
+      "resource_id": "MEDICO_01",
+      "queue_size": 0
+    },
+    {
+      "sequence": 3,
+      "timestamp": "08:10",
+      "minute": 490,
+      "type": "FIM_ATENDIMENTO",
+      "patient_id": "P001",
+      "resource_id": "MEDICO_01",
+      "queue_size": 0
+    }
+  ],
+  "metrics": {
+    "total_received": 1,
+    "total_treated": 1,
+    "total_waiting": 0,
+    "total_in_service": 0,
+    "average_wait_minutes": 0.0,
+    "max_wait_minutes": 0,
+    "exceeded_wait_count": 0,
+    "exceeded_wait_percentage": 0.0,
+    "by_risk": {
+      "VERMELHO": {
+        "received": 0,
+        "treated": 0,
+        "average_wait_minutes": 0.0,
+        "max_wait_minutes": 0,
+        "wait_limit_minutes": 0.0,
+        "exceeded_wait_count": 0,
+        "exceeded_wait_percentage": 0.0
+      },
+      "LARANJA": {
+        "received": 0,
+        "treated": 0,
+        "average_wait_minutes": 0.0,
+        "max_wait_minutes": 0,
+        "wait_limit_minutes": 10.0,
+        "exceeded_wait_count": 0,
+        "exceeded_wait_percentage": 0.0
+      },
+      "AMARELO": {
+        "received": 0,
+        "treated": 0,
+        "average_wait_minutes": 0.0,
+        "max_wait_minutes": 0,
+        "wait_limit_minutes": 60.0,
+        "exceeded_wait_count": 0,
+        "exceeded_wait_percentage": 0.0
+      },
+      "VERDE": {
+        "received": 1,
+        "treated": 1,
+        "average_wait_minutes": 0.0,
+        "max_wait_minutes": 0,
+        "wait_limit_minutes": 120.0,
+        "exceeded_wait_count": 0,
+        "exceeded_wait_percentage": 0.0
+      },
+      "AZUL": {
+        "received": 0,
+        "treated": 0,
+        "average_wait_minutes": 0.0,
+        "max_wait_minutes": 0,
+        "wait_limit_minutes": 240.0,
+        "exceeded_wait_count": 0,
+        "exceeded_wait_percentage": 0.0
+      }
+    },
+    "wait_ranking": [
+      {
+        "patient_id": "P001",
+        "wait_minutes": 0
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "timestamp": "08:00",
+      "minute": 480,
+      "queue_size": 0,
+      "received": 1,
+      "treated": 0,
+      "busy_resources": 1,
+      "available_resources": 0,
+      "unavailable_resources": 0
+    },
+    {
+      "timestamp": "08:10",
+      "minute": 490,
+      "queue_size": 0,
+      "received": 1,
+      "treated": 1,
+      "busy_resources": 0,
+      "available_resources": 1,
+      "unavailable_resources": 0
+    }
+  ]
+}
