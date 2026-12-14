@@ -1,0 +1,1183 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PA Sob Pressão",
+    "description": "Simulação acadêmica de estruturas de dados. Não é um protocolo clínico.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/config": {
+      "get": {
+        "summary": "Config",
+        "operationId": "config_api_v1_config_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfigResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Entrada inválida.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scenarios": {
+      "get": {
+        "summary": "Scenarios",
+        "operationId": "scenarios_api_v1_scenarios_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ScenarioSummary"
+                  },
+                  "type": "array",
+                  "title": "Response Scenarios Api V1 Scenarios Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Entrada inválida.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scenarios/{nome}": {
+      "get": {
+        "summary": "Scenario",
+        "operationId": "scenario_api_v1_scenarios__nome__get",
+        "parameters": [
+          {
+            "name": "nome",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Nome"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenarioResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Entrada inválida.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/v1/simulations/compare": {
+      "post": {
+        "summary": "Compare Simulations",
+        "operationId": "compare_simulations_api_v1_simulations_compare_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompareRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompareResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Entrada inválida.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/simulations": {
+      "post": {
+        "summary": "Run Simulation",
+        "operationId": "run_simulation_api_v1_simulations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Entrada inválida.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CompareRequest": {
+        "properties": {
+          "config": {
+            "$ref": "#/components/schemas/ConfigSchema"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/EventSchema"
+            },
+            "type": "array",
+            "maxItems": 10000,
+            "title": "Events"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "CompareRequest"
+      },
+      "CompareResponse": {
+        "properties": {
+          "results": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SimulationResponse"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Strategy"
+            },
+            "type": "object",
+            "title": "Results"
+          },
+          "comparison": {
+            "$ref": "#/components/schemas/Comparison"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "results",
+          "comparison"
+        ],
+        "title": "CompareResponse"
+      },
+      "Comparison": {
+        "properties": {
+          "delta_definition": {
+            "type": "string",
+            "const": "PRIORIDADE - FIFO",
+            "title": "Delta Definition"
+          },
+          "metrics_delta": {
+            "$ref": "#/components/schemas/MetricsDelta"
+          },
+          "average_wait_delta_by_risk": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Risk"
+            },
+            "type": "object",
+            "title": "Average Wait Delta By Risk"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "delta_definition",
+          "metrics_delta",
+          "average_wait_delta_by_risk"
+        ],
+        "title": "Comparison"
+      },
+      "ConfigResponse": {
+        "properties": {
+          "api_version": {
+            "type": "string",
+            "title": "Api Version"
+          },
+          "defaults": {
+            "$ref": "#/components/schemas/ConfigSchema"
+          },
+          "risks": {
+            "items": {
+              "$ref": "#/components/schemas/Risk"
+            },
+            "type": "array",
+            "title": "Risks"
+          },
+          "strategies": {
+            "items": {
+              "$ref": "#/components/schemas/Strategy"
+            },
+            "type": "array",
+            "title": "Strategies"
+          },
+          "input_event_types": {
+            "items": {
+              "$ref": "#/components/schemas/EventType"
+            },
+            "type": "array",
+            "title": "Input Event Types"
+          },
+          "resource_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Resource Ids"
+          },
+          "time_unit": {
+            "type": "string",
+            "const": "minutes",
+            "title": "Time Unit"
+          },
+          "timestamp_format": {
+            "type": "string",
+            "title": "Timestamp Format"
+          },
+          "academic_notice": {
+            "type": "string",
+            "title": "Academic Notice"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "api_version",
+          "defaults",
+          "risks",
+          "strategies",
+          "input_event_types",
+          "resource_ids",
+          "time_unit",
+          "timestamp_format",
+          "academic_notice"
+        ],
+        "title": "ConfigResponse"
+      },
+      "ConfigSchema": {
+        "properties": {
+          "number_of_doctors": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Number Of Doctors",
+            "default": 2
+          },
+          "alpha": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Alpha",
+            "default": 1.0
+          },
+          "base_priorities": {
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0.0
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Risk"
+            },
+            "type": "object",
+            "title": "Base Priorities"
+          },
+          "wait_limits": {
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0.0
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Risk"
+            },
+            "type": "object",
+            "title": "Wait Limits"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ConfigSchema"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorIssue"
+            },
+            "type": "array",
+            "title": "Issues"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "issues"
+        ],
+        "title": "ErrorDetail"
+      },
+      "ErrorIssue": {
+        "properties": {
+          "location": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "location",
+          "message",
+          "type"
+        ],
+        "title": "ErrorIssue"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "EventSchema": {
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "title": "Timestamp"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "CHEGADA_PACIENTE",
+              "RECURSO_INDISPONIVEL",
+              "RECURSO_DISPONIVEL"
+            ],
+            "title": "Type"
+          },
+          "patient_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patient Id"
+          },
+          "risk": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Risk"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration"
+          },
+          "resource_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "timestamp",
+          "type"
+        ],
+        "title": "EventSchema"
+      },
+      "EventType": {
+        "type": "string",
+        "enum": [
+          "CHEGADA_PACIENTE",
+          "INICIO_ATENDIMENTO",
+          "FIM_ATENDIMENTO",
+          "RECURSO_INDISPONIVEL",
+          "RECURSO_DISPONIVEL"
+        ],
+        "title": "EventType"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "version"
+        ],
+        "title": "HealthResponse"
+      },
+      "HistoryItem": {
+        "properties": {
+          "sequence": {
+            "type": "integer",
+            "title": "Sequence"
+          },
+          "timestamp": {
+            "type": "string",
+            "title": "Timestamp"
+          },
+          "minute": {
+            "type": "integer",
+            "title": "Minute"
+          },
+          "type": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "patient_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patient Id"
+          },
+          "resource_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Id"
+          },
+          "queue_size": {
+            "type": "integer",
+            "title": "Queue Size"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sequence",
+          "timestamp",
+          "minute",
+          "type",
+          "patient_id",
+          "resource_id",
+          "queue_size"
+        ],
+        "title": "HistoryItem"
+      },
+      "Metrics": {
+        "properties": {
+          "total_received": {
+            "type": "integer",
+            "title": "Total Received"
+          },
+          "total_treated": {
+            "type": "integer",
+            "title": "Total Treated"
+          },
+          "total_waiting": {
+            "type": "integer",
+            "title": "Total Waiting"
+          },
+          "total_in_service": {
+            "type": "integer",
+            "title": "Total In Service"
+          },
+          "average_wait_minutes": {
+            "type": "number",
+            "title": "Average Wait Minutes"
+          },
+          "max_wait_minutes": {
+            "type": "integer",
+            "title": "Max Wait Minutes"
+          },
+          "exceeded_wait_count": {
+            "type": "integer",
+            "title": "Exceeded Wait Count"
+          },
+          "exceeded_wait_percentage": {
+            "type": "number",
+            "title": "Exceeded Wait Percentage"
+          },
+          "by_risk": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/RiskMetrics"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Risk"
+            },
+            "type": "object",
+            "title": "By Risk"
+          },
+          "wait_ranking": {
+            "items": {
+              "$ref": "#/components/schemas/WaitRankingItem"
+            },
+            "type": "array",
+            "title": "Wait Ranking"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "total_received",
+          "total_treated",
+          "total_waiting",
+          "total_in_service",
+          "average_wait_minutes",
+          "max_wait_minutes",
+          "exceeded_wait_count",
+          "exceeded_wait_percentage",
+          "by_risk",
+          "wait_ranking"
+        ],
+        "title": "Metrics"
+      },
+      "MetricsDelta": {
+        "properties": {
+          "average_wait_minutes": {
+            "type": "number",
+            "title": "Average Wait Minutes"
+          },
+          "max_wait_minutes": {
+            "type": "integer",
+            "title": "Max Wait Minutes"
+          },
+          "exceeded_wait_count": {
+            "type": "integer",
+            "title": "Exceeded Wait Count"
+          },
+          "exceeded_wait_percentage": {
+            "type": "number",
+            "title": "Exceeded Wait Percentage"
+          },
+          "total_treated": {
+            "type": "integer",
+            "title": "Total Treated"
+          },
+          "total_waiting": {
+            "type": "integer",
+            "title": "Total Waiting"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "average_wait_minutes",
+          "max_wait_minutes",
+          "exceeded_wait_count",
+          "exceeded_wait_percentage",
+          "total_treated",
+          "total_waiting"
+        ],
+        "title": "MetricsDelta"
+      },
+      "PatientResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "arrival_timestamp": {
+            "type": "string",
+            "title": "Arrival Timestamp"
+          },
+          "arrival_minute": {
+            "type": "integer",
+            "title": "Arrival Minute"
+          },
+          "risk": {
+            "$ref": "#/components/schemas/Risk"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PatientStatus"
+          },
+          "wait_minutes": {
+            "type": "integer",
+            "title": "Wait Minutes"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "title": "Duration Minutes"
+          },
+          "start_timestamp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Timestamp"
+          },
+          "start_minute": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Minute"
+          },
+          "end_timestamp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Timestamp"
+          },
+          "end_minute": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Minute"
+          },
+          "resource_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "arrival_timestamp",
+          "arrival_minute",
+          "risk",
+          "status",
+          "wait_minutes",
+          "duration_minutes",
+          "start_timestamp",
+          "start_minute",
+          "end_timestamp",
+          "end_minute",
+          "resource_id"
+        ],
+        "title": "PatientResponse"
+      },
+      "PatientStatus": {
+        "type": "string",
+        "enum": [
+          "AGUARDANDO",
+          "EM_ATENDIMENTO",
+          "ATENDIDO"
+        ],
+        "title": "PatientStatus"
+      },
+      "ResourceResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ResourceStatus"
+          },
+          "accepts_patients": {
+            "type": "boolean",
+            "title": "Accepts Patients"
+          },
+          "patient_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patient Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "accepts_patients",
+          "patient_id"
+        ],
+        "title": "ResourceResponse"
+      },
+      "ResourceStatus": {
+        "type": "string",
+        "enum": [
+          "DISPONÍVEL",
+          "OCUPADO",
+          "INDISPONÍVEL"
+        ],
+        "title": "ResourceStatus"
+      },
+      "Risk": {
+        "type": "string",
+        "enum": [
+          "VERMELHO",
+          "LARANJA",
+          "AMARELO",
+          "VERDE",
+          "AZUL"
+        ],
+        "title": "Risk"
+      },
+      "RiskMetrics": {
+        "properties": {
+          "received": {
+            "type": "integer",
+            "title": "Received"
+          },
+          "treated": {
+            "type": "integer",
+            "title": "Treated"
+          },
+          "average_wait_minutes": {
+            "type": "number",
+            "title": "Average Wait Minutes"
+          },
+          "max_wait_minutes": {
+            "type": "integer",
+            "title": "Max Wait Minutes"
+          },
+          "wait_limit_minutes": {
+            "type": "number",
+            "title": "Wait Limit Minutes"
+          },
+          "exceeded_wait_count": {
+            "type": "integer",
+            "title": "Exceeded Wait Count"
+          },
+          "exceeded_wait_percentage": {
+            "type": "number",
+            "title": "Exceeded Wait Percentage"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "received",
+          "treated",
+          "average_wait_minutes",
+          "max_wait_minutes",
+          "wait_limit_minutes",
+          "exceeded_wait_count",
+          "exceeded_wait_percentage"
+        ],
+        "title": "RiskMetrics"
+      },
+      "ScenarioResponse": {
+        "properties": {
+          "config": {
+            "$ref": "#/components/schemas/ConfigSchema"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/EventSchema"
+            },
+            "type": "array",
+            "maxItems": 10000,
+            "title": "Events"
+          },
+          "strategy": {
+            "$ref": "#/components/schemas/Strategy",
+            "default": "PRIORIDADE"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "description"
+        ],
+        "title": "ScenarioResponse"
+      },
+      "ScenarioSummary": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "number_of_doctors": {
+            "type": "integer",
+            "title": "Number Of Doctors"
+          },
+          "patient_count": {
+            "type": "integer",
+            "title": "Patient Count"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "number_of_doctors",
+          "patient_count"
+        ],
+        "title": "ScenarioSummary"
+      },
+      "SimulationRequest": {
+        "properties": {
+          "config": {
+            "$ref": "#/components/schemas/ConfigSchema"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/EventSchema"
+            },
+            "type": "array",
+            "maxItems": 10000,
+            "title": "Events"
+          },
+          "strategy": {
+            "$ref": "#/components/schemas/Strategy",
+            "default": "PRIORIDADE"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SimulationRequest"
+      },
+      "SimulationResponse": {
+        "properties": {
+          "strategy": {
+            "$ref": "#/components/schemas/Strategy"
+          },
+          "config": {
+            "$ref": "#/components/schemas/ConfigSchema"
+          },
+          "final_timestamp": {
+            "type": "string",
+            "title": "Final Timestamp"
+          },
+          "final_minute": {
+            "type": "integer",
+            "title": "Final Minute"
+          },
+          "completed": {
+            "type": "boolean",
+            "title": "Completed"
+          },
+          "patients": {
+            "items": {
+              "$ref": "#/components/schemas/PatientResponse"
+            },
+            "type": "array",
+            "title": "Patients"
+          },
+          "resources": {
+            "items": {
+              "$ref": "#/components/schemas/ResourceResponse"
+            },
+            "type": "array",
+            "title": "Resources"
+          },
+          "waiting_queue": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Waiting Queue"
+          },
+          "event_history": {
+            "items": {
+              "$ref": "#/components/schemas/HistoryItem"
+            },
+            "type": "array",
+            "title": "Event History"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/Metrics"
+          },
+          "timeline": {
+            "items": {
+              "$ref": "#/components/schemas/TimelineItem"
+            },
+            "type": "array",
+            "title": "Timeline"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "strategy",
+          "config",
+          "final_timestamp",
+          "final_minute",
+          "completed",
+          "patients",
+          "resources",
+          "waiting_queue",
+          "event_history",
+          "metrics",
+          "timeline"
+        ],
+        "title": "SimulationResponse"
+      },
+      "Strategy": {
+        "type": "string",
+        "enum": [
+          "FIFO",
+          "PRIORIDADE"
+        ],
+        "title": "Strategy"
+      },
+      "TimelineItem": {
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "title": "Timestamp"
+          },
+          "minute": {
+            "type": "integer",
+            "title": "Minute"
+          },
+          "queue_size": {
+            "type": "integer",
+            "title": "Queue Size"
+          },
+          "received": {
+            "type": "integer",
+            "title": "Received"
+          },
+          "treated": {
+            "type": "integer",
+            "title": "Treated"
+          },
+          "busy_resources": {
+            "type": "integer",
+            "title": "Busy Resources"
+          },
+          "available_resources": {
+            "type": "integer",
+            "title": "Available Resources"
+          },
+          "unavailable_resources": {
+            "type": "integer",
+            "title": "Unavailable Resources"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "timestamp",
+          "minute",
+          "queue_size",
+          "received",
+          "treated",
+          "busy_resources",
+          "available_resources",
+          "unavailable_resources"
+        ],
+        "title": "TimelineItem"
+      },
+      "WaitRankingItem": {
+        "properties": {
+          "patient_id": {
+            "type": "string",
+            "title": "Patient Id"
+          },
+          "wait_minutes": {
+            "type": "integer",
+            "title": "Wait Minutes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "patient_id",
+          "wait_minutes"
+        ],
+        "title": "WaitRankingItem"
+      }
+    }
+  }
+}
